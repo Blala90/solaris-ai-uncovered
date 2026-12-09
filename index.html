@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLARIS Festival 2027 — Blind Website Challenge</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #12100E;
+      color: #FAF6F0;
+      line-height: 1.55;
+    }
+    :where(a:any-link):focus-visible {
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px;
+    }
+    .wrap {
+      max-width: 60rem;
+      margin-inline: auto;
+      padding: 2.75rem 1.25rem 3.75rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.375rem 0.875rem;
+      border-radius: 999px;
+      border: 1px solid #F59E0B;
+      background-color: #1E1A17;
+      color: #F59E0B;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-block-end: 1rem;
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.1;
+    }
+    .lead {
+      color: #D6CFC7;
+      margin: 0 0 2rem;
+      font-size: 1.0625rem;
+      max-width: 58ch;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-block-end: 2rem;
+    }
+    .card {
+      background-color: #1E1A17;
+      border: 1px solid #362F2A;
+      border-radius: 1rem;
+      padding: 1.625rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .card h2 {
+      margin: 0 0 0.375rem;
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: 1.5rem;
+    }
+    .card p { margin: 0; color: #D6CFC7; font-size: 0.9375rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      background-color: #C2410C;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn:hover { background-color: #9A3412; }
+    .tasks {
+      background-color: #FAF6F0;
+      color: #1C1917;
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+    .tasks h2 {
+      margin: 0 0 0.75rem;
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: 1.35rem;
+    }
+    .tasks ol { margin: 0; padding-inline-start: 1.25rem; color: #44403C; }
+    .tasks li { margin-block-end: 0.5rem; }
+    code {
+      font-family: ui-monospace, Consolas, monospace;
+      background-color: #F1EAE0;
+      color: #C2410C;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.3rem;
+      font-weight: 700;
+    }
+    footer {
+      margin-block-start: 2.25rem;
+      padding-block-start: 1.25rem;
+      border-top: 1px solid #362F2A;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #B0A79E;
+      font-size: 0.875rem;
+    }
+    footer a { color: #F59E0B; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="pill">AI Uncovered &bull; Challenge #3 Blind Study</span>
+    <h1>SOLARIS Festival &mdash; Blind UX Challenge</h1>
+    <p class="lead">Can AI design a better festival website than a human? Test both anonymous versions of <strong>SOLARIS Festival 2027 (Béziers)</strong> below before judging which one is truly ready for real visitors.</p>
+
+    <div class="grid">
+      <section class="card">
+        <div>
+          <h2>Site Alpha</h2>
+          <p>Candidate #1. Explore the hero, Saturday lineup, pass calculator, and newsletter signup.</p>
+        </div>
+        <a class="btn" href="/alpha/">Open Site Alpha</a>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2>Site Beta</h2>
+          <p>Candidate #2 implementing the exact same festival brief and features.</p>
+        </div>
+        <a class="btn" href="/beta/">Open Site Beta</a>
+      </section>
+    </div>
+
+    <section class="tasks">
+      <h2>30-Second Tests to Try on Both Sites</h2>
+      <ol>
+        <li><strong>Lineup &amp; Atmosphere:</strong> Filter the lineup for <code>Saturday</code>. Which site feels like a real festival you would attend?</li>
+        <li><strong>Ticket &amp; Promo Stress-Test:</strong> Try lowercase promo <code>student20</code>, clicking Apply twice, or entering quantity <code>-2</code>. Does the site break?</li>
+        <li><strong>Keyboard &amp; Mobile Check:</strong> Press <code>Tab</code> to move through the navigation, FAQ, and form &mdash; can you see where focus lands?</li>
+      </ol>
+    </section>
+
+    <footer>
+      <span>Fictional Project &bull; Challenge #3: Can AI design a better website than a human?</span>
+      <a href="/results/">Presenter Reveal &amp; Audit Scoreboard &rarr;</a>
+    </footer>
+  </main>
+</body>
+</html>

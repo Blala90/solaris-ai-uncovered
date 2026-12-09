@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SOLARIS Festival — July 16–18, 2027 in Béziers. Three days of Mediterranean live music, stone amphitheatre sets, and digital arts.">
+  <title>SOLARIS Festival 2027 — Mediterranean Music &amp; Digital Arts</title>
+  <style>
+    :root {
+      --bg-obsidian: #12100E;
+      --bg-charcoal: #1E1A17;
+      --bg-cream: #FAF6F0;
+      --bg-warm-card: #F1EAE0;
+      --terracotta: #C2410C;
+      --terracotta-hover: #9A3412;
+      --gold: #F59E0B;
+      --text-light: #FAF6F0;
+      --text-light-muted: #D6CFC7;
+      --text-light-subtle: #B0A79E;
+      --ink: #1C1917;
+      --ink-muted: #44403C;
+      --border-dark: #362F2A;
+      --border-light: #D6CFC7;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      background-color: #12100E;
+      color: #FAF6F0;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 200;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+      background-color: #C2410C;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: none;
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px;
+    }
+
+    :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(18, 16, 14, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #362F2A;
+    }
+
+    .header-inner {
+      max-width: 74rem;
+      margin-inline: auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FAF6F0;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand span { color: #F59E0B; }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      color: #D6CFC7;
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background-color: #1E1A17;
+      color: #FAF6F0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.75rem 1.375rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: max(1rem, 1em);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-terracotta {
+      background-color: #C2410C;
+      color: #FFFFFF;
+    }
+
+    .btn-terracotta:hover {
+      background-color: #9A3412;
+    }
+
+    .btn-outline-light {
+      background-color: rgba(18, 16, 14, 0.7);
+      border-color: #D6CFC7;
+      color: #FAF6F0;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #1E1A17;
+      border-color: #F59E0B;
+    }
+
+    .btn-schedule {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      background-color: #1E1A17;
+      border: 1px solid #F59E0B;
+      color: #F59E0B;
+    }
+
+    .btn-schedule:hover {
+      background-color: #2B241F;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background-color: #12100E;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 16, 14, 0.38) 0%,
+        rgba(18, 16, 14, 0.65) 52%,
+        #12100E 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 74rem;
+      width: 100%;
+      margin-inline: auto;
+      padding: 6rem 1.25rem 3.5rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      padding: 0.375rem 0.875rem;
+      border-radius: 999px;
+      background-color: rgba(18, 16, 14, 0.85);
+      border: 1px solid #F59E0B;
+      color: #F59E0B;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-block-end: 1.25rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 6vw, 4.75rem);
+      line-height: 1.05;
+      font-weight: 700;
+      color: #FAF6F0;
+      max-width: 16ch;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.75rem;
+      font-size: clamp(1.0625rem, 2vw, 1.25rem);
+      color: #D6CFC7;
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+      margin-block-end: 2.25rem;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-block-start: 1.25rem;
+      border-top: 1px solid rgba(214, 207, 199, 0.25);
+      color: #D6CFC7;
+      font-size: 0.9375rem;
+    }
+
+    .hero-meta-bar strong { color: #FAF6F0; }
+
+    /* Marquee */
+    .marquee {
+      overflow: hidden;
+      background-color: #C2410C;
+      color: #FFFFFF;
+      padding-block: 0.75rem;
+      border-block: 1px solid #9A3412;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      white-space: nowrap;
+      font-family: var(--font-serif);
+      font-size: 1.0625rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      animation: scroll-left 32s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    .section-dark {
+      background-color: #12100E;
+      color: #FAF6F0;
+      padding: 4.5rem 1.25rem;
+    }
+
+    .section-cream {
+      background-color: #FAF6F0;
+      color: #1C1917;
+      padding: 4.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 74rem;
+      margin-inline: auto;
+    }
+
+    .sec-kicker {
+      margin: 0 0 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-cream .sec-kicker { color: #C2410C; }
+    .section-dark .sec-kicker { color: #F59E0B; }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .sec-sub {
+      margin: 0 0 2rem;
+      max-width: 60ch;
+      font-size: 1.0625rem;
+    }
+
+    .section-cream .sec-sub { color: #44403C; }
+    .section-dark .sec-sub { color: #D6CFC7; }
+
+    /* Editorial Stages */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .stage-card {
+      background-color: #F1EAE0;
+      border: 1px solid #D6CFC7;
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-body {
+      padding: 1.5rem;
+    }
+
+    .stage-body h3 {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      color: #1C1917;
+    }
+
+    .stage-body p {
+      margin: 0 0 0.75rem;
+      color: #44403C;
+    }
+
+    .stage-meta {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #C2410C;
+    }
+
+    /* Lineup */
+    .lineup-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-block-end: 1.75rem;
+    }
+
+    .day-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.625rem;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.5rem 1.125rem;
+      border-radius: 999px;
+      background-color: #1E1A17;
+      border: 1px solid #362F2A;
+      color: #D6CFC7;
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: #C2410C;
+      border-color: #C2410C;
+      color: #FFFFFF;
+    }
+
+    .artist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .artist-card {
+      background-color: #1E1A17;
+      border: 1px solid #362F2A;
+      border-radius: 1rem;
+      padding: 1.375rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .artist-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .artist-day {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F59E0B;
+    }
+
+    .artist-card h3 {
+      margin: 0.25rem 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #FAF6F0;
+    }
+
+    .artist-genre {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: #D6CFC7;
+    }
+
+    .artist-time {
+      margin: 0;
+      font-size: 0.875rem;
+      color: #B0A79E;
+    }
+
+    .save-btn {
+      min-height: 44px;
+      padding: 0.375rem 0.875rem;
+      border-radius: 999px;
+      border: 1px solid #362F2A;
+      background-color: #12100E;
+      color: #FAF6F0;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .save-btn[aria-pressed="true"] {
+      background-color: #C2410C;
+      border-color: #C2410C;
+      color: #FFFFFF;
+    }
+
+    /* Tickets & Signup Split */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .panel-cream {
+      background-color: #F1EAE0;
+      border: 1px solid #D6CFC7;
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+
+    .panel-cream h3 {
+      margin: 0 0 1rem;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: #1C1917;
+    }
+
+    .pass-fieldset {
+      border: 0;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .pass-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      background-color: #FAF6F0;
+      border: 1px solid #D6CFC7;
+      cursor: pointer;
+    }
+
+    .pass-option-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pass-option input[type="radio"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: #C2410C;
+      cursor: pointer;
+    }
+
+    .pass-option label {
+      font-weight: 600;
+      color: #1C1917;
+      cursor: pointer;
+    }
+
+    .pass-price {
+      font-weight: 700;
+      color: #C2410C;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      margin-block-end: 1rem;
+    }
+
+    .section-cream label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: #1C1917;
+    }
+
+    .hint {
+      font-size: 0.875rem;
+      color: #44403C;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qty-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 0.5rem;
+      border: 1px solid #44403C;
+      background-color: #FAF6F0;
+      color: #1C1917;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-stepper input {
+      width: 4.5rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .section-cream input[type="text"],
+    .section-cream input[type="email"],
+    .section-cream input[type="number"],
+    .section-cream select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.5rem;
+      border: 1px solid #44403C;
+      background-color: #FAF6F0;
+      color: #1C1917;
+      font: inherit;
+      font-size: max(1rem, 1em);
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .promo-row input { flex: 1 1 180px; }
+
+    .receipt {
+      background-color: #FAF6F0;
+      border: 1px solid #D6CFC7;
+      border-radius: 0.75rem;
+      padding: 1rem 1.125rem;
+      margin-block: 1rem 1.25rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-block-end: 0.375rem;
+      color: #44403C;
+    }
+
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-block-start: 0.625rem;
+      border-top: 1px solid #D6CFC7;
+      font-weight: 700;
+      color: #1C1917;
+      font-size: 1.25rem;
+    }
+
+    .receipt-total span:last-child { color: #C2410C; }
+
+    .error-msg {
+      display: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      background-color: #991B1B;
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .error-msg.visible { display: block; }
+
+    .status-banner {
+      display: none;
+      margin-block-start: 1rem;
+      padding: 0.875rem 1rem;
+      border-radius: 0.5rem;
+      background-color: #14532D;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .status-banner.visible { display: block; }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      max-width: 52rem;
+    }
+
+    details {
+      background-color: #1E1A17;
+      border: 1px solid #362F2A;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: #FAF6F0;
+      cursor: pointer;
+    }
+
+    details p {
+      margin: 0.75rem 0 0;
+      color: #D6CFC7;
+    }
+
+    /* Native Dialogs */
+    dialog {
+      max-width: 32rem;
+      width: calc(100% - 2rem);
+      border: 1px solid #F59E0B;
+      border-radius: 1rem;
+      background-color: #1E1A17;
+      color: #FAF6F0;
+      padding: 1.75rem;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(18, 16, 14, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    dialog h3 {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: #FAF6F0;
+    }
+
+    .dialog-actions {
+      margin-block-start: 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .schedule-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      background-color: #12100E;
+      border: 1px solid #362F2A;
+    }
+
+    .site-footer {
+      background-color: #12100E;
+      border-top: 1px solid #362F2A;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: #B0A79E;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-heading">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#main-heading">SOLARIS <span>27</span></a>
+      <div class="nav-wrap">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#stages">Stages</a></li>
+            <li><a class="nav-link" href="#lineup">Lineup</a></li>
+            <li><a class="nav-link" href="#tickets">Passes</a></li>
+            <li><a class="nav-link" href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <button id="openScheduleBtn" class="btn btn-schedule" type="button">
+          My Schedule (<span id="scheduleCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img
+        class="hero-bg"
+        src="assets/hero-stage.jpg"
+        alt="Golden-hour Mediterranean open-air music festival main stage framed by limestone arches and cypress trees in Béziers"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">Béziers &bull; July 16&ndash;18, 2027 &bull; Fictional Demo</span>
+        <h1 id="main-heading" tabindex="-1">Sun, Stone &amp; Electronic Horizons</h1>
+        <p class="hero-lead">Three summer nights where Mediterranean architecture meets live electronic music, indie bands, and twilight digital light installations.</p>
+        <div class="hero-actions">
+          <a class="btn btn-terracotta" href="#tickets">Reserve Festival Pass</a>
+          <a class="btn btn-outline-light" href="#lineup">Explore 2027 Lineup</a>
+        </div>
+        <div class="hero-meta-bar">
+          <span><strong>3 Stages</strong> &bull; Main, Amphitheatre, Terrace</span>
+          <span><strong>Student Pass</strong> &bull; 20% off with STUDENT20</span>
+          <span><strong>100% Fictional</strong> &bull; AI Uncovered Study</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Klara &amp; The Waves</span><span>&bull;</span>
+        <span>Noor &amp; Horizon</span><span>&bull;</span>
+        <span>Vespera Live</span><span>&bull;</span>
+        <span>Marseille Echo</span><span>&bull;</span>
+        <span>Orbital Brass</span><span>&bull;</span>
+        <span>Occitan Synth Club</span><span>&bull;</span>
+        <span>DJ Tramontane</span><span>&bull;</span>
+        <span>Ciel Azur</span><span>&bull;</span>
+        <span>Luna Mistral</span><span>&bull;</span>
+        <span>Klara &amp; The Waves</span><span>&bull;</span>
+        <span>Noor &amp; Horizon</span><span>&bull;</span>
+        <span>Vespera Live</span><span>&bull;</span>
+        <span>Marseille Echo</span><span>&bull;</span>
+        <span>Orbital Brass</span><span>&bull;</span>
+      </div>
+    </div>
+
+    <section id="stages" class="section-cream">
+      <div class="container">
+        <p class="sec-kicker">Three Distinct Atmospheres</p>
+        <h2>Curated Spaces Under the Southern Sky</h2>
+        <p class="sec-sub">Each stage at the fictional Domaine de l'Orb is designed around natural acoustics, warm architectural lighting, and unhurried Mediterranean evenings.</p>
+
+        <div class="stages-grid">
+          <article class="stage-card">
+            <img
+              src="assets/stage-amphitheatre.jpg"
+              alt="Nocturnal Mediterranean limestone amphitheatre stage illuminated by warm golden architectural uplighting under a starry sky"
+            >
+            <div class="stage-body">
+              <h3>The Stone Amphitheatre</h3>
+              <p>Intimate late-night synth sets and spatialized audiovisual concerts framed by ancient limestone arches and open summer sky.</p>
+              <div class="stage-meta">Capacity 1,400 &bull; Doors 19:30 &ndash; 02:00</div>
+            </div>
+          </article>
+
+          <article class="stage-card">
+            <img
+              src="assets/vinyl-terrace.jpg"
+              alt="Mediterranean outdoor evening food court and vinyl listening lounge under warm festoon string lights and olive trees"
+            >
+            <div class="stage-body">
+              <h3>The Olive Vinyl Terrace</h3>
+              <p>Local Languedoc street food, shaded courtyard seating, and sunset vinyl DJ sets beneath festoon lights and olive trees.</p>
+              <div class="stage-meta">All-access chill zone &bull; Opens 17:00</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="lineup" class="section-dark">
+      <div class="container">
+        <div class="lineup-top">
+          <div>
+            <p class="sec-kicker">2027 Program</p>
+            <h2>Build Your Weekend Schedule</h2>
+          </div>
+          <div class="day-filters" role="group" aria-label="Filter lineup by day">
+            <button class="filter-btn" type="button" data-day="all" aria-pressed="true">All Days</button>
+            <button class="filter-btn" type="button" data-day="Friday" aria-pressed="false">Friday 16</button>
+            <button class="filter-btn" type="button" data-day="Saturday" aria-pressed="false">Saturday 17</button>
+            <button class="filter-btn" type="button" data-day="Sunday" aria-pressed="false">Sunday 18</button>
+          </div>
+        </div>
+        <div id="artistGrid" class="artist-grid"></div>
+      </div>
+    </section>
+
+    <section id="tickets" class="section-cream">
+      <div class="container">
+        <p class="sec-kicker">Passes &amp; Early Bird</p>
+        <h2>Plan Your Visit</h2>
+        <p class="sec-sub">Select a pass tier, test student pricing with promo code <strong>STUDENT20</strong>, or sign up for fictional early-bird announcements.</p>
+
+        <div class="booking-grid">
+          <div class="panel-cream">
+            <h3>Pass &amp; Student Promo Calculator</h3>
+            <form id="ticketForm" novalidate>
+              <fieldset class="pass-fieldset">
+                <legend class="visually-hidden">Choose festival pass tier</legend>
+                <div class="pass-option">
+                  <div class="pass-option-left">
+                    <input id="pass1" type="radio" name="passTier" value="1-day">
+                    <label for="pass1">1-Day Pass</label>
+                  </div>
+                  <span class="pass-price">&euro;49</span>
+                </div>
+                <div class="pass-option">
+                  <div class="pass-option-left">
+                    <input id="pass3" type="radio" name="passTier" value="3-day" checked>
+                    <label for="pass3">3-Day Weekend + Camping</label>
+                  </div>
+                  <span class="pass-price">&euro;119</span>
+                </div>
+                <div class="pass-option">
+                  <div class="pass-option-left">
+                    <input id="passVip" type="radio" name="passTier" value="vip">
+                    <label for="passVip">VIP Sunset Terrace</label>
+                  </div>
+                  <span class="pass-price">&euro;219</span>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="qtyInput">Quantity (1&ndash;10 passes)</label>
+                <div class="qty-stepper">
+                  <button id="qtyMinus" class="qty-btn" type="button" aria-label="Decrease quantity">&minus;</button>
+                  <input id="qtyInput" name="qty" type="number" min="1" max="10" value="1" aria-describedby="qtyError" aria-invalid="false">
+                  <button id="qtyPlus" class="qty-btn" type="button" aria-label="Increase quantity">+</button>
+                </div>
+                <div id="qtyError" class="error-msg" role="alert"></div>
+              </div>
+
+              <div class="field">
+                <label for="promoInput">Promo Code (optional)</label>
+                <span id="promoHint" class="hint">Students: enter STUDENT20 (case-insensitive) for 20% off.</span>
+                <div class="promo-row">
+                  <input id="promoInput" name="promoCode" type="text" placeholder="e.g. STUDENT20" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="promoHint">
+                  <button id="applyPromoBtn" class="btn btn-terracotta" type="button">Apply</button>
+                </div>
+                <div id="promoFeedback" class="hint" aria-live="polite"></div>
+              </div>
+
+              <div class="receipt" aria-live="polite">
+                <div class="receipt-row"><span>Subtotal</span><span id="subVal">&euro;119.00</span></div>
+                <div class="receipt-row"><span>Student Discount (20%)</span><span id="discVal">&euro;0.00</span></div>
+                <div class="receipt-total"><span>Total</span><span id="totalVal">&euro;119.00</span></div>
+              </div>
+
+              <button id="reserveBtn" class="btn btn-terracotta" type="submit" style="width:100%;">Reserve Fictional Pass</button>
+            </form>
+          </div>
+
+          <div class="panel-cream" id="newsletter">
+            <h3>Early-Bird &amp; Volunteer Alerts</h3>
+            <form id="newsForm" novalidate>
+              <div class="field">
+                <label for="firstName">First Name (fictional demo) <span aria-hidden="true">*</span></label>
+                <input id="firstName" name="firstName" type="text" placeholder="e.g. Camille" minlength="2" required aria-invalid="false" data-error="nameErr">
+                <div id="nameErr" class="error-msg">Please enter at least 2 characters.</div>
+              </div>
+
+              <div class="field">
+                <label for="emailInput">Email Address (fictional demo) <span aria-hidden="true">*</span></label>
+                <span id="emailHint" class="hint">Simulated form: no real email is sent or stored.</span>
+                <input id="emailInput" name="email" type="email" placeholder="camille@example.test" required aria-describedby="emailHint" aria-invalid="false" data-error="emailErr">
+                <div id="emailErr" class="error-msg">Please enter a valid email address.</div>
+              </div>
+
+              <div class="field">
+                <label for="interestSelect">Primary Interest</label>
+                <select id="interestSelect" name="interest">
+                  <option value="weekend">3-Day Weekend Passes</option>
+                  <option value="day">Single-Day Passes</option>
+                  <option value="volunteer">Festival Volunteering</option>
+                </select>
+              </div>
+
+              <button class="btn btn-terracotta" type="submit" style="width:100%;">Notify Me (Demo)</button>
+              <div id="newsBanner" class="status-banner" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section-dark">
+      <div class="container">
+        <p class="sec-kicker">Practical Information</p>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Where does SOLARIS Festival take place?</summary>
+            <p>At the fictional Domaine de l'Orb amphitheatre in Béziers, reachable in 15 minutes by shuttle from Béziers SNCF station.</p>
+          </details>
+          <details>
+            <summary>How does the STUDENT20 promo code work?</summary>
+            <p>Entering STUDENT20 (in uppercase or lowercase) applies a single non-stacking 20% discount to any pass tier.</p>
+          </details>
+          <details>
+            <summary>Is the site accessible on mobile and by keyboard?</summary>
+            <p>Yes. Every filter, stepper, schedule drawer, and reservation dialog works with Tab, Enter, Space, and Escape keys and meets WCAG 2.1 AA contrast ratios.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    SOLARIS Festival 2027 &bull; Fictional Prototype (Workflow B: Bespoke AI Imagery + Modern Web Guidance + WCAG AA Audit) &bull; AI Uncovered Challenge #3
+  </footer>
+
+  <dialog id="scheduleDialog" aria-labelledby="schedTitle">
+    <h3 id="schedTitle">My Saved Festival Schedule</h3>
+    <p id="schedEmpty" class="hint" style="color:#D6CFC7;">You haven't saved any artists yet. Click "+ Save" on any lineup card to build your weekend plan.</p>
+    <ul id="schedList" class="schedule-list"></ul>
+    <div class="dialog-actions">
+      <button id="closeScheduleBtn" class="btn btn-terracotta" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="bookingDialog" aria-labelledby="bookTitle">
+    <h3 id="bookTitle">Fictional Pass Reserved</h3>
+    <p id="bookSummary" style="color:#D6CFC7;"></p>
+    <p style="color:#F59E0B;font-weight:700;" id="bookRef"></p>
+    <p style="font-size:0.875rem;color:#B0A79E;">This is a simulated confirmation for the AI Uncovered website experiment. No payment or personal data was processed.</p>
+    <div class="dialog-actions">
+      <button id="closeBookingBtn" class="btn btn-terracotta" type="button">Done</button>
+    </div>
+  </dialog>
+
+  <script>
+    const ARTISTS = [
+      { id: 'klara', name: 'Klara & The Waves', day: 'Friday', stage: 'Solaris Main Stage', time: '22:30', genre: 'Dream-Pop & Brass' },
+      { id: 'marseille', name: 'Marseille Echo', day: 'Friday', stage: 'Stone Amphitheatre', time: '20:45', genre: 'Mediterranean Indie' },
+      { id: 'tramontane', name: 'DJ Tramontane', day: 'Friday', stage: 'Olive Vinyl Terrace', time: '00:15', genre: 'Balearic House' },
+      { id: 'noor', name: 'Noor & Horizon', day: 'Saturday', stage: 'Solaris Main Stage', time: '23:00', genre: 'Live Melodic Techno' },
+      { id: 'orbital', name: 'Orbital Brass', day: 'Saturday', stage: 'Stone Amphitheatre', time: '21:15', genre: 'Electro-Acoustic Brass' },
+      { id: 'ciel', name: 'Ciel Azur', day: 'Saturday', stage: 'Olive Vinyl Terrace', time: '19:30', genre: 'Nu-Disco & Funk' },
+      { id: 'vespera', name: 'Vespera Live', day: 'Sunday', stage: 'Solaris Main Stage', time: '22:00', genre: 'Audiovisual Synth' },
+      { id: 'occitan', name: 'Occitan Synth Club', day: 'Sunday', stage: 'Stone Amphitheatre', time: '20:00', genre: 'Analog Synthwave' },
+      { id: 'luna', name: 'Luna Mistral', day: 'Sunday', stage: 'Olive Vinyl Terrace', time: '18:30', genre: 'Sunset Downtempo' }
+    ];
+
+    const savedIds = new Set();
+    let activeDay = 'all';
+
+    function renderArtists() {
+      const grid = document.getElementById('artistGrid');
+      const list = activeDay === 'all' ? ARTISTS : ARTISTS.filter(a => a.day === activeDay);
+      grid.innerHTML = list.map(a => {
+        const isSaved = savedIds.has(a.id);
+        return `
+          <article class="artist-card">
+            <div>
+              <div class="artist-top">
+                <span class="artist-day">${a.day} &bull; ${a.time}</span>
+                <button class="save-btn" type="button" data-artist="${a.id}" aria-pressed="${isSaved}">
+                  ${isSaved ? '&#9829; Saved' : '+ Save'}
+                </button>
+              </div>
+              <h3>${a.name}</h3>
+              <p class="artist-genre">${a.genre}</p>
+            </div>
+            <p class="artist-time">${a.stage}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateScheduleUI() {
+      document.getElementById('scheduleCount').textContent = String(savedIds.size);
+      const listEl = document.getElementById('schedList');
+      const emptyEl = document.getElementById('schedEmpty');
+      if (savedIds.size === 0) {
+        emptyEl.style.display = 'block';
+        listEl.innerHTML = '';
+        return;
+      }
+      emptyEl.style.display = 'none';
+      const items = ARTISTS.filter(a => savedIds.has(a.id));
+      listEl.innerHTML = items.map(a => `
+        <li class="schedule-item">
+          <div>
+            <strong>${a.name}</strong><br>
+            <span style="font-size:0.85rem;color:#D6CFC7;">${a.day} ${a.time} &bull; ${a.stage}</span>
+          </div>
+          <button class="save-btn" type="button" data-remove="${a.id}">Remove</button>
+        </li>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDay = btn.dataset.day;
+        document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderArtists();
+      });
+    });
+
+    document.getElementById('artistGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-artist]');
+      if (!btn) return;
+      const id = btn.dataset.artist;
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      renderArtists();
+      updateScheduleUI();
+    });
+
+    const schedDialog = document.getElementById('scheduleDialog');
+    document.getElementById('openScheduleBtn').addEventListener('click', () => {
+      updateScheduleUI();
+      schedDialog.showModal();
+    });
+    document.getElementById('closeScheduleBtn').addEventListener('click', () => schedDialog.close());
+    document.getElementById('schedList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-remove]');
+      if (!btn) return;
+      savedIds.delete(btn.dataset.remove);
+      renderArtists();
+      updateScheduleUI();
+    });
+
+    // Strict, RFC/business-logic-clean order calculation
+    function calculateOrder(passType, qty, promoCode, alreadyApplied) {
+      const prices = { '1-day': 49, '3-day': 119, 'vip': 219 };
+      if (!prices[passType]) {
+        return { error: 'Unknown pass tier selected.' };
+      }
+      const nQty = Number(qty);
+      if (!Number.isInteger(nQty) || nQty < 1 || nQty > 10) {
+        return { error: 'Quantity must be a whole number between 1 and 10.' };
+      }
+      const subtotal = prices[passType] * nQty;
+      const cleanCode = String(promoCode || '').trim().toUpperCase();
+      let promoApplied = Boolean(alreadyApplied);
+      let promoError = '';
+
+      if (cleanCode) {
+        if (cleanCode === 'STUDENT20') {
+          promoApplied = true;
+        } else {
+          promoError = 'Unknown promo code. Try STUDENT20.';
+          promoApplied = false;
+        }
+      }
+
+      const discount = promoApplied ? Number((subtotal * 0.2).toFixed(2)) : 0;
+      const total = Number((subtotal - discount).toFixed(2));
+      return { subtotal, discount, total, promoApplied, promoError };
+    }
+
+    let promoActive = false;
+
+    function getSelectedPass() {
+      const checked = document.querySelector('input[name="passTier"]:checked');
+      return checked ? checked.value : '3-day';
+    }
+
+    function refreshOrderUI(withCode) {
+      const qtyEl = document.getElementById('qtyInput');
+      const qtyErr = document.getElementById('qtyError');
+      const promoFeedback = document.getElementById('promoFeedback');
+      const codeToUse = withCode !== undefined ? withCode : (promoActive ? 'STUDENT20' : '');
+
+      const res = calculateOrder(getSelectedPass(), qtyEl.value, codeToUse, promoActive);
+      if (res.error) {
+        qtyEl.setAttribute('aria-invalid', 'true');
+        qtyErr.textContent = res.error;
+        qtyErr.classList.add('visible');
+        return null;
+      }
+
+      qtyEl.setAttribute('aria-invalid', 'false');
+      qtyErr.textContent = '';
+      qtyErr.classList.remove('visible');
+
+      promoActive = res.promoApplied;
+      if (res.promoError) {
+        promoFeedback.textContent = res.promoError;
+        promoFeedback.style.color = '#991B1B';
+      } else if (res.promoApplied) {
+        promoFeedback.textContent = 'STUDENT20 applied: 20% student discount active (non-stacking).';
+        promoFeedback.style.color = '#14532D';
+      } else {
+        promoFeedback.textContent = '';
+      }
+
+      document.getElementById('subVal').textContent = '€' + res.subtotal.toFixed(2);
+      document.getElementById('discVal').textContent = res.discount > 0 ? '-€' + res.discount.toFixed(2) : '€0.00';
+      document.getElementById('totalVal').textContent = '€' + res.total.toFixed(2);
+      return res;
+    }
+
+    document.querySelectorAll('input[name="passTier"]').forEach(r => r.addEventListener('change', () => refreshOrderUI()));
+    document.getElementById('qtyInput').addEventListener('input', () => refreshOrderUI());
+    document.getElementById('qtyMinus').addEventListener('click', () => {
+      const el = document.getElementById('qtyInput');
+      el.value = String(Math.max(1, (parseInt(el.value, 10) || 1) - 1));
+      refreshOrderUI();
+    });
+    document.getElementById('qtyPlus').addEventListener('click', () => {
+      const el = document.getElementById('qtyInput');
+      el.value = String(Math.min(10, (parseInt(el.value, 10) || 1) + 1));
+      refreshOrderUI();
+    });
+    document.getElementById('applyPromoBtn').addEventListener('click', () => {
+      const val = document.getElementById('promoInput').value;
+      if (!val.trim()) {
+        promoActive = false;
+        refreshOrderUI('');
+        return;
+      }
+      refreshOrderUI(val);
+    });
+
+    const bookDialog = document.getElementById('bookingDialog');
+    document.getElementById('ticketForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const res = refreshOrderUI();
+      if (!res) {
+        document.getElementById('qtyInput').focus();
+        return;
+      }
+      const tier = getSelectedPass().toUpperCase();
+      const qty = document.getElementById('qtyInput').value;
+      document.getElementById('bookSummary').textContent =
+        `${qty} x ${tier} pass(es) — Total: €${res.total.toFixed(2)}${res.promoApplied ? ' (STUDENT20 -20% applied)' : ''}.`;
+      document.getElementById('bookRef').textContent = `Reference: SOL-2027-${Math.floor(1000 + Math.random() * 9000)}`;
+      bookDialog.showModal();
+    });
+    document.getElementById('closeBookingBtn').addEventListener('click', () => bookDialog.close());
+
+    // Newsletter form validation synced with ARIA
+    const newsForm = document.getElementById('newsForm');
+    const firstName = document.getElementById('firstName');
+    const emailInput = document.getElementById('emailInput');
+    const newsBanner = document.getElementById('newsBanner');
+
+    function syncNewsField(el) {
+      const errEl = document.getElementById(el.dataset.error);
+      const valid = el.checkValidity();
+      el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      if (errEl) errEl.classList.toggle('visible', !valid);
+      if (!valid) el.setAttribute('aria-describedby', el.dataset.error);
+      else if (el.id === 'emailInput') el.setAttribute('aria-describedby', 'emailHint');
+      else el.removeAttribute('aria-describedby');
+      return valid;
+    }
+
+    [firstName, emailInput].forEach(el => {
+      el.addEventListener('blur', () => {
+        if (el.value.length > 0 || el.getAttribute('aria-invalid') === 'true') syncNewsField(el);
+      });
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) syncNewsField(el);
+      });
+    });
+
+    newsForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      newsBanner.classList.remove('visible');
+      const v1 = syncNewsField(firstName);
+      const v2 = syncNewsField(emailInput);
+      if (!v1) { firstName.focus(); return; }
+      if (!v2) { emailInput.focus(); return; }
+      newsBanner.textContent = `Simulated alert registered for ${firstName.value} (${emailInput.value}). No external data stored.`;
+      newsBanner.classList.add('visible');
+    });
+
+    renderArtists();
+    updateScheduleUI();
+    refreshOrderUI('');
+  </script>
+</body>
+</html>

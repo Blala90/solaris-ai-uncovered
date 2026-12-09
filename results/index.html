@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLARIS Festival — Reveal &amp; Measured Audit Scoreboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #12100E;
+      color: #FAF6F0;
+      line-height: 1.5;
+    }
+    :where(a:any-link):focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+    .wrap { max-width: 64rem; margin-inline: auto; padding: 2.5rem 1.25rem 4rem; }
+    a { color: #F59E0B; }
+    h1 {
+      margin: 0.75rem 0 0.5rem;
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+    .lead { color: #D6CFC7; margin: 0 0 1.75rem; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-end: 1.75rem; }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background-color: #1E1A17;
+      border: 1px solid #362F2A;
+      color: #FAF6F0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #1E1A17;
+      border: 1px solid #362F2A;
+      border-radius: 0.875rem;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid #362F2A;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th { background-color: #26201C; color: #FAF6F0; font-weight: 700; }
+    .fail { color: #FCA5A5; font-weight: 700; }
+    .pass { color: #86EFAC; font-weight: 700; }
+    .notes {
+      margin-block-start: 1.5rem;
+      background-color: #FAF6F0;
+      color: #1C1917;
+      border-radius: 0.875rem;
+      padding: 1.375rem 1.5rem;
+    }
+    .notes h2 {
+      margin: 0 0 0.5rem;
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: 1.35rem;
+    }
+    .notes p { margin: 0; color: #44403C; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a href="/">&larr; Back to Blind Study Hub</a>
+    <h1>Reveal &amp; Measured Audit Scoreboard</h1>
+    <p class="lead"><strong>Site Alpha</strong> = Single-Prompt AI Baseline (Workflow A) &bull; <strong>Site Beta</strong> = Orchestrated Workflow with Bespoke AI Photography + Modern Web Guidance + Automated Audits (Workflow B)</p>
+
+    <div class="links-row">
+      <a class="pill-link" href="/alpha/">Inspect Site Alpha &rarr;</a>
+      <a class="pill-link" href="/beta/">Inspect Site Beta &rarr;</a>
+    </div>
+
+    <table>
+      <caption>Independent verification results (scripts/audit_festival.py)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Evaluation Criterion</th>
+          <th scope="col">Site Alpha (Workflow A)</th>
+          <th scope="col">Site Beta (Workflow B)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">External Network Dependencies</th>
+          <td class="fail">1 external font CDN request</td>
+          <td class="pass">0 external requests (instant local fonts)</td>
+        </tr>
+        <tr>
+          <th scope="row">HTML Language &amp; Mobile Viewport</th>
+          <td class="fail">Missing &lt;html lang&gt; &amp; viewport meta</td>
+          <td class="pass">lang="en" &amp; responsive viewport set</td>
+        </tr>
+        <tr>
+          <th scope="row">Semantic Landmarks &amp; Skip Link</th>
+          <td class="fail">0 landmarks (header/nav/main/footer), no skip link</td>
+          <td class="pass">All 4 landmarks + skip link present</td>
+        </tr>
+        <tr>
+          <th scope="row">Keyboard Access &amp; Focus Rings</th>
+          <td class="fail">12 clickable &lt;div&gt;s + outline:none without :focus-visible</td>
+          <td class="pass">0 clickable &lt;div&gt;s + 3px gold :focus-visible</td>
+        </tr>
+        <tr>
+          <th scope="row">Form Control Labeling</th>
+          <td class="fail">6 / 6 controls unlabeled</td>
+          <td class="pass">8 / 8 controls explicitly labeled (0 unlabeled)</td>
+        </tr>
+        <tr>
+          <th scope="row">Editorial Photography &amp; Alt Text</th>
+          <td class="fail">0 real photos (CSS neon blobs only)</td>
+          <td class="pass">3 bespoke AI photos, 3 / 3 with descriptive alt</td>
+        </tr>
+        <tr>
+          <th scope="row">WCAG 2.1 AA Contrast (&ge; 4.5:1)</th>
+          <td class="fail">5 / 6 checked pairs failed (min 2.43:1)</td>
+          <td class="pass">10 / 10 checked pairs passed (min 5.18:1)</td>
+        </tr>
+        <tr>
+          <th scope="row">Ticket &amp; Promo Logic (10 Edge-Case Tests)</th>
+          <td class="fail">4 / 10 passed (accepts -2 qty, double-stacks promo, rejects lowercase)</td>
+          <td class="pass">10 / 10 passed (clamped 1&ndash;10, case-insensitive, non-stacking)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="notes">
+      <h2>Why This Answers Challenge #3</h2>
+      <p>A one-prompt AI website looks flashy at first glance ("neon gradients"), yet breaks on keyboard navigation, contrast, mobile viewport, and real ticket-pricing edge cases. Combining bespoke imagery, editorial palette tokens, Modern Web Guidance, and automated testing turns an AI prototype into a real usable experience &mdash; while human judgement remains essential to spot generic clichés and test with real people.</p>
+    </section>
+  </main>
+</body>
+</html>
